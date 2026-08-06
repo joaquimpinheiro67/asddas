@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRICKS — Loja de Blocos de Montar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red: #E3000B;
+    --red-dark: #b8000a;
+    --yellow: #FFD500;
+    --yellow-soft: #FFE45C;
+    --navy: #0B1E3D;
+    --blue: #0057A6;
+    --green: #2F9E44;
+    --white: #FFFFFF;
+    --card-radius: 18px;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    font-family: 'Nunito', sans-serif;
+    color: var(--navy);
+    background:
+      radial-gradient(circle 60px at 40px 40px, rgba(255,255,255,0.10) 0 42px, transparent 43px),
+      repeating-linear-gradient(
+        45deg,
+        var(--red) 0px, var(--red) 80px,
+        var(--yellow) 80px, var(--yellow) 160px
+      );
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  /* stud texture overlay for brick feel */
+  body::before{
+    content:"";
+    position: fixed;
+    inset:0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.16) 0 10px, transparent 11px);
+    background-size: 60px 60px;
+    background-position: 0 0;
+    z-index: 0;
+  }
+
+  header, main, footer{ position: relative; z-index: 1; }
+
+  /* ---------- HEADER ---------- */
+  header{
+    padding: 56px 20px 40px;
+    text-align: center;
+  }
+
+  .logo-wrap{
+    display: inline-flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .brick-letter{
+    position: relative;
+    width: 74px;
+    height: 84px;
+    background: var(--navy);
+    border-radius: 10px;
+    box-shadow:
+      0 6px 0 rgba(0,0,0,0.35),
+      inset 0 -6px 0 rgba(0,0,0,0.25),
+      inset 0 4px 0 rgba(255,255,255,0.08);
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    padding-bottom: 6px;
+  }
+
+  .brick-letter span{
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: 40px;
+    color: var(--yellow);
+    line-height: 1;
+    text-shadow: 0 2px 0 rgba(0,0,0,0.3);
+  }
+
+  .brick-letter .studs{
+    position:absolute;
+    top:-14px;
+    left:50%;
+    transform: translateX(-50%);
+    display:flex;
+    gap: 8px;
+  }
+
+  .brick-letter .studs i{
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--navy);
+    box-shadow: inset 0 -3px 0 rgba(0,0,0,0.3), inset 0 2px 0 rgba(255,255,255,0.1);
+    display:block;
+  }
+
+  .tagline{
+    margin-top: 26px;
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--white);
+    background: var(--navy);
+    display:inline-block;
+    padding: 10px 26px;
+    border-radius: 999px;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.25);
+    letter-spacing: 0.3px;
+  }
+
+  nav{
+    margin-top: 30px;
+    display:flex;
+    justify-content:center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  nav a{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    text-decoration:none;
+    color: var(--navy);
+    background: var(--white);
+    padding: 10px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.18);
+    transition: transform .15s ease;
+  }
+  nav a:hover{ transform: translateY(-3px); }
+
+  /* ---------- PRODUCT GRID ---------- */
+  main{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 10px 24px 80px;
+  }
+
+  .section-title{
+    text-align:center;
+    font-family:'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    color: var(--white);
+    text-shadow: 0 3px 0 rgba(0,0,0,0.25);
+    margin: 46px 0 34px;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+  }
+
+  .card{
+    background: var(--white);
+    border-radius: var(--card-radius);
+    padding: 0 0 20px;
+    overflow:hidden;
+    box-shadow: 0 10px 0 rgba(0,0,0,0.18), 0 14px 24px rgba(0,0,0,0.18);
+    display:flex;
+    flex-direction:column;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 14px 0 rgba(0,0,0,0.2), 0 20px 30px rgba(0,0,0,0.22);
+  }
+
+  .card-badge{
+    position: relative;
+  }
+
+  .badge{
+    position:absolute;
+    top: 14px;
+    left: 14px;
+    font-family:'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    border-radius: 999px;
+    color: var(--white);
+    z-index: 2;
+  }
+  .badge.new{ background: var(--green); }
+  .badge.hot{ background: var(--red); }
+  .badge.limited{ background: var(--blue); }
+
+  .art{
+    background: linear-gradient(180deg, #EAF2FF 0%, #F5F8FF 100%);
+    height: 190px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .art svg{ width: 78%; height: 78%; }
+
+  .card-body{
+    padding: 18px 20px 0;
+    display:flex;
+    flex-direction:column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .card-body h3{
+    font-family:'Baloo 2', sans-serif;
+    font-size: 1.15rem;
+    margin: 0;
+    color: var(--navy);
+  }
+
+  .meta{
+    display:flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    color: #5b6472;
+    font-weight: 700;
+  }
+  .meta span{
+    background: #F2F3F5;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  .desc{
+    font-size: 0.9rem;
+    color: #4a5261;
+    line-height: 1.4;
+    margin: 2px 0 6px;
+  }
+
+  .stars{
+    color: var(--yellow-soft);
+    filter: drop-shadow(0 1px 0 rgba(0,0,0,0.15));
+    font-size: 0.95rem;
+  }
+  .stars span{ color: #cfd3d9; }
+
+  .price-row{
+    margin-top: auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-top: 10px;
+  }
+
+  .price{
+    font-family:'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: var(--red);
+  }
+  .price small{
+    display:block;
+    font-family:'Nunito',sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    color: #9aa0aa;
+    text-decoration: line-through;
+  }
+
+  .buy-btn{
+    font-family:'Baloo 2', sans-serif;
+    font-weight: 700;
+    background: var(--yellow);
+    color: var(--navy);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor:pointer;
+    box-shadow: 0 4px 0 #C9A400;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .buy-btn:hover{ transform: translateY(-2px); }
+  .buy-btn:active{ transform: translateY(1px); box-shadow: 0 2px 0 #C9A400; }
+
+  .pieces{
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--blue);
+  }
+
+  /* ---------- PROMO STRIP ---------- */
+  .promo{
+    margin: 60px auto 10px;
+    max-width: 1180px;
+    background: var(--navy);
+    border-radius: 22px;
+    padding: 30px 34px;
+    color: var(--white);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 10px 0 rgba(0,0,0,0.25);
+  }
+  .promo h2{
+    font-family:'Baloo 2', sans-serif;
+    margin: 0 0 6px;
+    font-size: 1.4rem;
+  }
+  .promo p{ margin:0; color:#c7cfdd; font-size:0.95rem; }
+  .promo .buy-btn{ background: var(--red); color: var(--white); box-shadow: 0 4px 0 var(--red-dark); }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    text-align:center;
+    padding: 40px 20px 50px;
+    color: var(--navy);
+    font-weight: 700;
+    font-family:'Baloo 2', sans-serif;
+  }
+  footer .studrow{
+    display:flex;
+    justify-content:center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  footer .studrow i{
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--navy);
+    display:block;
+    box-shadow: inset 0 -3px 0 rgba(0,0,0,0.25);
+  }
+  footer small{ display:block; font-family:'Nunito',sans-serif; font-weight:600; margin-top:6px; color:#4a5261; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; }
+  }
+
+  @media (max-width: 480px){
+    .brick-letter{ width: 54px; height: 62px; }
+    .brick-letter span{ font-size: 28px; }
+    .brick-letter .studs i{ width:14px; height:14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap" aria-label="BRICKS">
+    <div class="brick-letter"><div class="studs"><i></i><i></i></div><span>B</span></div>
+    <div class="brick-letter"><div class="studs"><i></i><i></i></div><span>R</span></div>
+    <div class="brick-letter"><div class="studs"><i></i><i></i></div><span>I</span></div>
+    <div class="brick-letter"><div class="studs"><i></i><i></i></div><span>C</span></div>
+    <div class="brick-letter"><div class="studs"><i></i><i></i></div><span>K</span></div>
+    <div class="brick-letter"><div class="studs"><i></i><i></i></div><span>S</span></div>
+  </div>
+  <div class="tagline">Monte. Colecione. Divirta-se.</div>
+  <nav>
+    <a href="#novidades">Novidades</a>
+    <a href="#todos">Todos os sets</a>
+    <a href="#promo">Ofertas</a>
+  </nav>
+</header>
+
+<main>
+  <h2 class="section-title" id="novidades">Sets em destaque</h2>
+
+  <div class="grid" id="todos">
+
+    <!-- Card 1: Foguete Espacial -->
+    <div class="card">
+      <div class="card-badge">
+        <span class="badge new">Novo</span>
+        <div class="art">
+          <svg viewBox="0 0 200 200">
+            <rect x="86" y="30" width="28" height="90" rx="6" fill="#E3000B"/>
+            <rect x="86" y="30" width="28" height="90" rx="6" fill="none" stroke="#b8000a" stroke-width="2"/>
+            <circle cx="93" cy="46" r="5" fill="#FFD500"/>
+            <circle cx="107" cy="46" r="5" fill="#FFD500"/>
+            <circle cx="93" cy="64" r="5" fill="#FFD500"/>
+            <circle cx="107" cy="64" r="5" fill="#FFD500"/>
+            <path d="M100 20 L118 46 H82 Z" fill="#0057A6"/>
+            <path d="M86 100 L60 140 H86 Z" fill="#FFD500"/>
+            <path d="M114 100 L140 140 H114 Z" fill="#FFD500"/>
+            <rect x="80" y="118" width="40" height="16" rx="3" fill="#0B1E3D"/>
+            <ellipse cx="100" cy="150" rx="26" ry="8" fill="#EA580C"/>
+            <ellipse cx="100" cy="150" rx="14" ry="5" fill="#FDBA74"/>
+          </svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>Foguete Explorador Estelar</h3>
+        <div class="meta"><span>Espaço</span><span>8+ anos</span></div>
+        <p class="desc">Módulo de lançamento com cápsula destacável e trem de pouso articulado.</p>
+        <div class="stars">★★★★★ <span>(214)</span></div>
+        <div class="pieces">742 peças</div>
+        <div class="price-row">
+          <div class="price">R$ 349,90<small>R$ 399,90</small></div>
+          <button class="buy-btn">Comprar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: Castelo Medieval -->
+    <div class="card">
+      <div class="card-badge">
+        <span class="badge hot">Mais vendido</span>
+        <div class="art">
+          <svg viewBox="0 0 200 200">
+            <rect x="50" y="90" width="100" height="60" fill="#9CA3AF"/>
+            <rect x="50" y="90" width="100" height="60" fill="none" stroke="#6b7280" stroke-width="2"/>
+            <rect x="46" y="70" width="24" height="24" fill="#9CA3AF"/>
+            <rect x="130" y="70" width="24" height="24" fill="#9CA3AF"/>
+            <rect x="88" y="55" width="24" height="40" fill="#D1D5DB"/>
+            <path d="M88 55 L100 40 L112 55 Z" fill="#E3000B"/>
+            <rect x="94" y="120" width="12" height="30" fill="#5b3a1e"/>
+            <path d="M94 120 A6 10 0 0 1 106 120" fill="#5b3a1e"/>
+            <rect x="46" y="66" width="6" height="6" fill="#6b7280"/>
+            <rect x="60" y="66" width="6" height="6" fill="#6b7280"/>
+            <rect x="134" y="66" width="6" height="6" fill="#6b7280"/>
+            <rect x="148" y="66" width="6" height="6" fill="#6b7280"/>
+            <rect x="60" y="105" width="14" height="14" fill="#0057A6"/>
+            <rect x="126" y="105" width="14" height="14" fill="#0057A6"/>
+          </svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>Castelo do Reino de Ferro</h3>
+        <div class="meta"><span>Castelos</span><span>9+ anos</span></div>
+        <p class="desc">Fortaleza com portão levadiço, torres e catapulta funcional.</p>
+        <div class="stars">★★★★★ <span>(389)</span></div>
+        <div class="pieces">1.286 peças</div>
+        <div class="price-row">
+          <div class="price">R$ 589,90</div>
+          <button class="buy-btn">Comprar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Carro de Corrida -->
+    <div class="card">
+      <div class="card-badge">
+        <div class="art">
+          <svg viewBox="0 0 200 200">
+            <rect x="40" y="110" width="120" height="24" rx="8" fill="#E3000B"/>
+            <path d="M55 110 L75 85 H125 L145 110 Z" fill="#E3000B"/>
+            <rect x="85" y="90" width="30" height="18" rx="3" fill="#EAF2FF"/>
+            <circle cx="68" cy="136" r="16" fill="#0B1E3D"/>
+            <circle cx="68" cy="136" r="7" fill="#9CA3AF"/>
+            <circle cx="132" cy="136" r="16" fill="#0B1E3D"/>
+            <circle cx="132" cy="136" r="7" fill="#9CA3AF"/>
+            <rect x="40" y="108" width="18" height="6" fill="#FFD500"/>
+            <rect x="142" y="108" width="18" height="6" fill="#FFD500"/>
+            <rect x="95" y="112" width="10" height="6" fill="#0B1E3D"/>
+          </svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>Bólido Turbo GT</h3>
+        <div class="meta"><span>Veículos</span><span>7+ anos</span></div>
+        <p class="desc">Carro esportivo com direção funcional e motor V8 destacável.</p>
+        <div class="stars">★★★★☆ <span>(156)</span></div>
+        <div class="pieces">418 peças</div>
+        <div class="price-row">
+          <div class="price">R$ 199,90</div>
+          <button class="buy-btn">Comprar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4: Dinossauro -->
+    <div class="card">
+      <div class="card-badge">
+        <span class="badge limited">Edição limitada</span>
+        <div class="art">
+          <svg viewBox="0 0 200 200">
+            <ellipse cx="100" cy="120" rx="42" ry="26" fill="#2F9E44"/>
+            <circle cx="140" cy="90" r="22" fill="#2F9E44"/>
+            <path d="M150 78 L160 66 L156 82 Z" fill="#2F9E44"/>
+            <path d="M158 84 L170 76 L162 90 Z" fill="#2F9E44"/>
+            <circle cx="148" cy="86" r="3" fill="#0B1E3D"/>
+            <path d="M62 118 Q30 110 24 130" stroke="#2F9E44" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <rect x="76" y="140" width="12" height="26" fill="#2F9E44"/>
+            <rect x="104" y="140" width="12" height="26" fill="#2F9E44"/>
+            <rect x="128" y="140" width="12" height="22" fill="#2F9E44"/>
+            <path d="M90 96 L98 84 L104 96 Z" fill="#FFD500"/>
+            <path d="M108 92 L116 80 L122 92 Z" fill="#FFD500"/>
+          </svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>T-Rex da Era Perdida</h3>
+        <div class="meta"><span>Dinossauros</span><span>8+ anos</span></div>
+        <p class="desc">Figura articulada com mandíbula móvel e placas dorsais destacáveis.</p>
+        <div class="stars">★★★★★ <span>(97)</span></div>
+        <div class="pieces">609 peças</div>
+        <div class="price-row">
+          <div class="price">R$ 279,90</div>
+          <button class="buy-btn">Comprar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5: Robô -->
+    <div class="card">
+      <div class="card-badge">
+        <div class="art">
+          <svg viewBox="0 0 200 200">
+            <rect x="70" y="60" width="60" height="50" rx="8" fill="#0057A6"/>
+            <circle cx="88" cy="80" r="7" fill="#FFD500"/>
+            <circle cx="112" cy="80" r="7" fill="#FFD500"/>
+            <rect x="60" y="115" width="80" height="46" rx="10" fill="#9CA3AF"/>
+            <rect x="60" y="115" width="80" height="14" fill="#0057A6"/>
+            <rect x="30" y="118" width="26" height="14" rx="6" fill="#0057A6"/>
+            <rect x="144" y="118" width="26" height="14" rx="6" fill="#0057A6"/>
+            <rect x="76" y="161" width="18" height="20" fill="#0B1E3D"/>
+            <rect x="106" y="161" width="18" height="20" fill="#0B1E3D"/>
+            <rect x="94" y="48" width="12" height="14" fill="#9CA3AF"/>
+            <circle cx="100" cy="44" r="6" fill="#E3000B"/>
+          </svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>Robô Guardião X-9</h3>
+        <div class="meta"><span>Tecnologia</span><span>10+ anos</span></div>
+        <p class="desc">Braços rotativos, cabeça giratória e luz de LED integrada no peito.</p>
+        <div class="stars">★★★★☆ <span>(63)</span></div>
+        <div class="pieces">895 peças</div>
+        <div class="price-row">
+          <div class="price">R$ 449,90</div>
+          <button class="buy-btn">Comprar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6: Navio Pirata -->
+    <div class="card">
+      <div class="card-badge">
+        <span class="badge new">Novo</span>
+        <div class="art">
+          <svg viewBox="0 0 200 200">
+            <path d="M40 130 Q100 155 160 130 L150 150 Q100 165 50 150 Z" fill="#5b3a1e"/>
+            <rect x="96" y="60" width="6" height="70" fill="#5b3a1e"/>
+            <path d="M102 65 L140 85 L102 100 Z" fill="#EAF2FF"/>
+            <path d="M96 70 L64 88 L96 102 Z" fill="#EAF2FF"/>
+            <path d="M96 40 L112 40 L104 56 Z" fill="#0B1E3D"/>
+            <rect x="70" y="118" width="14" height="12" fill="#E3000B"/>
+            <rect x="116" y="118" width="14" height="12" fill="#E3000B"/>
+            <circle cx="105" cy="46" r="3" fill="#FFD500"/>
+          </svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>Navio dos Sete Mares</h3>
+        <div class="meta"><span>Piratas</span><span>9+ anos</span></div>
+        <p class="desc">Casco detalhado, velas destacáveis e compartimento secreto do tesouro.</p>
+        <div class="stars">★★★★★ <span>(178)</span></div>
+        <div class="pieces">1.032 peças</div>
+        <div class="price-row">
+          <div class="price">R$ 469,90</div>
+          <button class="buy-btn">Comprar</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="promo" id="promo">
+    <div>
+      <h2>Clube BRICKS</h2>
+      <p>Assine e receba uma peça exclusiva colecionável a cada mês.</p>
+    </div>
+    <button class="buy-btn">Quero assinar</button>
+  </div>
+</main>
+
+<footer>
+  <div class="studrow"><i></i><i></i><i></i><i></i><i></i></div>
+  BRICKS — sua loja de blocos de montar
+  <small>Peças pequenas — não recomendado para menores de 3 anos sem supervisão.</small>
+</footer>
+
+</body>
+</html>
